@@ -45,7 +45,7 @@ figure button,.glass{background:#ffffff59;backdrop-filter:blur(18px) saturate(18
 #chat header{position:static;mix-blend-mode:normal;color:#111;border-radius:30px;padding:10px 16px}#msgs{flex:1;overflow:auto;padding:10px 0}#msgs p{width:fit-content;max-width:80%;padding:10px 14px;border-radius:20px;margin:6px 0;animation:pop .4s}.bot{background:#fff;color:#111}.me{background:#25d366;color:#052e16;margin-right:auto!important}.typing{animation:pulse 1s infinite!important}
 #opts{display:flex;flex-wrap:wrap;gap:6px}#opts button{border:0;background:#fff;color:#111;border-radius:99px;padding:10px 14px;font:700 14px Urbanist;animation:pop .4s;cursor:pointer}.wa{background:#128c4a;width:100%;text-align:center}
 .ripple{position:fixed;width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid #25d366;pointer-events:none;z-index:99;animation:rp .6s forwards}@keyframes rp{to{transform:scale(6);opacity:0}}
-header nav{white-space:nowrap}@media(max-width:700px){header nav a{display:none}}
+header nav{white-space:nowrap}@media(max-width:700px){header nav a{display:none}header nav a[href="#edit"]{display:inline-block}}
 .tab{position:fixed;left:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;padding:6px;border-radius:40px;touch-action:none}.tab button{position:relative;border:0;background:none;width:46px;height:50px;font-size:21px;cursor:pointer}
 .lens{position:absolute;top:4px;left:6px;width:46px;height:54px;border-radius:30px;background:linear-gradient(135deg,#ffffffaa,#ffffff22);box-shadow:inset 0 0 8px #fff,0 4px 14px #0004;backdrop-filter:blur(2px) brightness(1.15);transition:transform .35s cubic-bezier(.3,1.6,.4,1),scale .25s;pointer-events:none}.tab.drag .lens{scale:1.35;transition:scale .25s}
 .touch{position:fixed;width:76px;height:76px;margin:-38px;border-radius:50%;pointer-events:none;z-index:50;background:radial-gradient(#fff0 45%,#ffffff66);border:1px solid #fff9;backdrop-filter:blur(1px) saturate(220%) contrast(1.15);opacity:0;scale:.3;transition:opacity .3s,scale .3s,left .12s,top .12s}.touch.on{opacity:1;scale:1}
@@ -76,6 +76,15 @@ body.dim .amb,body.dim .obj::before{display:none}body.still *{animation:none!imp
 .chips button.on{background:color-mix(in srgb,var(--rust) 30%,transparent)!important;border-color:var(--rust)!important;box-shadow:inset 0 1px 3px #fff,0 0 16px color-mix(in srgb,var(--rust) 55%,transparent)}
 .bub{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#ffffffee,#ffffff22 60%);border:1px solid #fff}
 .go{background:var(--rust)!important}
+/* ---- ten fixes: static layout only, no motion touched ---- */
+.txt small{display:block;margin-bottom:16px}
+.txt h2{white-space:nowrap}
+.bar{display:flex!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.bar #up{display:grid;place-items:center;line-height:1;font-size:20px}
+footer{padding-bottom:180px}
+#nores{margin:28px auto 0;font-weight:700;color:var(--rust)}
+@media(min-width:701px){.txt{top:9%!important}.obj{top:68%!important;width:min(56vw,265px)!important}}
+@media(max-width:700px){.tip{bottom:calc(172px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -104,7 +113,7 @@ body.dim .amb,body.dim .obj::before{display:none}body.still *{animation:none!imp
 <div class="obj" data-img="hero3.png"><svg viewBox="0 0 200 266"><rect x="30" y="40" width="140" height="200" rx="8" fill="#2b1a12"/><rect x="42" y="52" width="116" height="176" fill="#f1e9dc"/><text x="100" y="148" text-anchor="middle" font-family="serif" font-size="28" fill="#9a4f30">TOMMY</text></svg></div>
 </div></section>
 
-<section class="work" id="work"><h2>Selected Work</h2><p id="empty">New work coming soon.</p><input id="q" placeholder="🔎 دوّر: teachers, food…" aria-label="Search" style="max-width:420px;margin-top:18px"><div class="stories" id="stories"></div><div class="grid" id="grid"></div></section>
+<section class="work" id="work"><h2>Selected Work</h2><p id="empty">New work coming soon.</p><input id="q" placeholder="🔎 دوّر: teachers, food…" aria-label="Search" style="max-width:420px;margin-top:18px"><div class="stories" id="stories"></div><div class="grid" id="grid"></div><p id="nores" hidden>مفيش نتائج للبحث ده</p></section>
 <section class="work" id="price"><h2>Prices</h2><p>اختار الخدمة ونتكلم على واتساب</p><div class="prices" id="prices"></div></section>
 <section class="work"><h2>How I Work</h2><div class="stats"><div><b data-n="5">0</b>Years</div><div><b id="count" data-n="20">0</b>Designs</div></div><details><summary>١. بتختار وتبعت الطلب</summary>اختار النوع والمقاس من نافذة الطلب.</details><details><summary>٢. بنتفق على الفكرة والسعر</summary>على واتساب قبل ما أبدأ.</details><details><summary>٣. بتستلم وتقول رأيك</summary>نعدّل ونسلّم الملف النهائي.</details></section>
 <footer id="contact"><h2>Let’s create</h2><a class="btn" href="https://wa.me/201279595316" target="_blank" rel="noopener">WhatsApp 01279595316</a><a class="btn" href="https://instagram.com/tommyi1r" target="_blank" rel="noopener">@tommyi1r</a></footer>
@@ -133,16 +142,19 @@ let k=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersectin
 const tilt=f=>{f.onpointermove=e=>{const r=f.getBoundingClientRect();f.style.transform=`perspective(600px) rotateY(${((e.clientX-r.left)/r.width-.5)*18}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*18}deg)`};f.onpointerleave=f.onpointercancel=()=>f.style.transform=''};
 const add=([cat,src])=>{const f=document.createElement('figure');f.dataset.c=cat;f.innerHTML=`<img alt="${cat} design" src="${src}"><button aria-label="Like">🤍</button>`;const b=f.lastChild,like=()=>{b.textContent='❤️';const s=document.createElement('span');s.className='heart';s.textContent='❤️';f.append(s);setTimeout(()=>s.remove(),900)};b.onclick=like;let t,last=0;f.firstChild.onclick=()=>{if(Date.now()-last<300){clearTimeout(t);like()}else t=setTimeout(()=>{$('box').querySelector('img').src=src;$('box').showModal()},300);last=Date.now()};$('grid').append(f);io.observe(f);tilt(f)};
 D.forEach(add);
-['All',...new Set(D.map(d=>d[0]))].forEach((c,n)=>{const b=document.createElement('button');b.className='story'+(n?'':' on');b.innerHTML=`<i style="background-image:url('${n?D.find(d=>d[0]==c)[1]:D[0][1]}')"></i>${c}`;b.onclick=()=>{[...$('stories').children].forEach(x=>x.classList.toggle('on',x==b));[...$('grid').children].forEach(f=>{f.hidden=c!='All'&&f.dataset.c!=c})};$('stories').append(b)});
+const REPS=new Set([...new Set(D.map(d=>d[0]))].map(c=>D.findIndex(d=>d[0]==c))),allPic=D[Math.max(0,D.findIndex((d,i)=>!REPS.has(i)))][1];
+let curCat='All',curQ='';
+const filt=()=>{let shown=0;document.querySelectorAll('#grid figure').forEach(f=>{const ok=(curCat=='All'||f.dataset.c==curCat)&&f.dataset.c.toLowerCase().includes(curQ);f.hidden=!ok;if(ok)shown++});$('nores').hidden=shown>0};
+['All',...new Set(D.map(d=>d[0]))].forEach((c,n)=>{const b=document.createElement('button');b.className='story'+(n?'':' on');b.innerHTML=`<i style="background-image:url('${n?D.find(d=>d[0]==c)[1]:allPic}')"></i>${c}`;b.onclick=()=>{[...$('stories').children].forEach(x=>x.classList.toggle('on',x==b));[...$('grid').children].forEach(f=>{curCat=c;filt()})};$('stories').append(b)});
 const PRICES=[['📱 Social post',200,600],['🎓 Teacher poster',400,1200],['⛪ Church / event',300,1500],['🎬 Video montage',800,4000],['✨ Full brand pack',3000,10000]];
-PRICES.forEach(([n,a,b])=>{const e=document.createElement('button');e.className='price glass';e.innerHTML=`<span>${n}</span><b>${a.toLocaleString()} – ${b.toLocaleString()} EGP</b>`;e.onclick=()=>{chat();pick(n)};$('prices').append(e)});
+PRICES.forEach(([n,a,b])=>{const e=document.createElement('button');e.className='price glass';e.innerHTML=`<span>${n}</span><b>${a.toLocaleString()} – ${b.toLocaleString()} EGP</b>`;e.onclick=()=>chat(n);$('prices').append(e)});
 let order={},step=0,run=0;
 const Q=[['أهلاً 👋 أنا تومي. محتاج تصميم إيه؟',PRICES.map(p=>p[0])],['تمام 🔥 المقاس إيه؟',['بوست','ستوري','طباعة A4','بانر']],['ومحتاجه إمتى؟',['النهاردة','خلال 3 أيام','مش مستعجل']]];
 function bubble(t,me){const b=document.createElement('p');b.className=me?'me':'bot';b.textContent=t;$('msgs').append(b);$('msgs').scrollTop=1e6;beep(me?700:500,.1)}
-function ask(){const s=step,r=run;$('opts').replaceChildren();const w=document.createElement('p');w.className='bot typing';w.textContent='● ● ●';$('msgs').append(w);setTimeout(()=>{w.remove();if(s!=step||r!=run)return;if(s<3){bubble(Q[s][0]);Q[s][1].forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>pick(o);$('opts').append(b)})}else{bubble('جاهز ✅ دوس وابعتلي على واتساب');const a=document.createElement('a');a.className='btn wa';a.target='_blank';a.rel='noopener';a.textContent='إرسال على WhatsApp';a.onclick=party;a.href='https://wa.me/201279595316?text='+encodeURIComponent(`أهلاً تومي، محتاج ${order[0]} - المقاس: ${order[1]} - الميعاد: ${order[2]}`);$('opts').append(a)}},700)}
-function pick(o){order[step]=o;bubble(o,1);step++;ask()}
-function chat(){run++;step=0;order={};$('msgs').replaceChildren();if(!$('chat').open)$('chat').showModal();ask()}
-$('fab').onclick=chat;$('x').onclick=()=>$('chat').close();
+function ask(){const s=step,r=run;$('opts').replaceChildren();const w=document.createElement('p');w.className='bot typing';w.textContent='● ● ●';$('msgs').append(w);setTimeout(()=>{w.remove();if(s!=step||r!=run)return;if(s<3){bubble(Q[s][0]);Q[s][1].forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>chatPick(o);$('opts').append(b)})}else{bubble('جاهز ✅ دوس وابعتلي على واتساب');const a=document.createElement('a');a.className='btn wa';a.target='_blank';a.rel='noopener';a.textContent='إرسال على WhatsApp';a.onclick=party;a.href='https://wa.me/201279595316?text='+encodeURIComponent(`أهلاً تومي، محتاج ${order[0]} - المقاس: ${order[1]} - الميعاد: ${order[2]}`);$('opts').append(a)}},700)}
+function chatPick(o){order[step]=o;bubble(o,1);step++;ask()}
+function openChat(){run++;step=0;order={};$('msgs').replaceChildren();if(!$('chat').open)$('chat').showModal();ask()}
+$('fab').onclick=openChat;$('x').onclick=()=>$('chat').close();
 $('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 document.addEventListener('pointerdown',e=>{const s=document.createElement('span');s.className='ripple';s.style.cssText=`left:${e.clientX}px;top:${e.clientY}px`;(e.target.closest('dialog')||document.body).append(s);setTimeout(()=>s.remove(),600)});
 (async()=>{for(let n=1;n<=20;n++){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src='v'+n+'.mp4';if(!await new Promise(ok=>{v.onloadedmetadata=()=>ok(1);v.onerror=()=>ok(0);setTimeout(()=>ok(0),8000)}))break;$('grid').append(v);$('empty').hidden=true}})();
@@ -194,7 +206,7 @@ $('coms').replaceChildren(...st.c.map(t=>{const l=document.createElement('li');l
 $('send').href='https://wa.me/201279595316?text='+encodeURIComponent(`رأيي في تصميم رقم ${D.findIndex(d=>d[1]==pic.getAttribute('src'))+1}: ${st.s} نجوم ${st.r} ${st.c.join(' | ')}`)}
 new MutationObserver(()=>{if(!bx.open)return;const src=pic.getAttribute('src');key='tm'+src.length+src.slice(-24);try{st=JSON.parse(localStorage.getItem(key))}catch{st=null}st=st||{s:0,r:'',c:[]};draw()}).observe(bx,{attributes:true,attributeFilter:['open']});
 $('add').onclick=()=>{const t=$('com').value.trim();if(!t)return;st.c.push(t);$('com').value='';save();draw();beep()};
-$('bx').onclick=()=>bx.close();
+$('bx').onclick=()=>bx.close();bx.addEventListener('click',e=>{if(e.target===bx)bx.close()});
 </script>
 <dialog class="sheet" id="order"></dialog><dialog class="sheet" id="opt"></dialog>
 <script>
@@ -202,12 +214,15 @@ const G={'نوع التصميم':['مدرس','كنيسة','مطعم','فاشون
 let sel={};
 const el=(t,p,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;p.append(e);return e};
 function chips(p,list,isOn,click){const d=el('div',p,'','chips');list.forEach(x=>{const b=el('button',d,x,isOn(x)?'on':'');b.type='button';b.onclick=()=>{click(x);[...d.children].forEach(y=>y.classList.toggle('on',isOn(y.textContent)));beep()}})}
-chat=function(){const s=$('order');s.classList.remove('bye');s.replaceChildren();el('button',s,'✕').onclick=()=>s.close();el('h2',s,'اطلب تصميمك');
+const PMAP={'Social post':'سوشيال ميديا','Teacher poster':'مدرس','Church / event':'كنيسة','Video montage':'مونتاج فيديو','Full brand pack':'لوجو'};
+chat=function(pre){const s=$('order');s.classList.remove('bye');s.replaceChildren();el('button',s,'✕').onclick=()=>s.close();el('h2',s,'اطلب تصميمك');
+const pr=pre?PRICES.find(p=>p[0]==pre):null;
+if(pr){const ty=PMAP[pr[0].replace(/^[^\p{L}]+/u,'')];if(ty)sel['نوع التصميم']=[ty];const q=el('p',s,pr[0]+': '+pr[1].toLocaleString()+' – '+pr[2].toLocaleString()+' EGP');q.style.cssText='direction:ltr;text-align:center;font-weight:700;margin:4px 0 10px;color:var(--rust)'}
 for(const [k,l] of Object.entries(G)){el('h3',s,k);sel[k]=sel[k]||[];chips(s,l,x=>sel[k].includes(x),x=>{sel[k]=sel[k].includes(x)?sel[k].filter(y=>y!=x):one.includes(k)?[x]:[...sel[k],x]})}
 const size=el('input',s);size.placeholder='مقاس مخصوص (مثلاً 100×70 سم)';const note=el('textarea',s);note.placeholder='أي إضافات؟ اكتب براحتك…';note.rows=3;
 el('button',s,'إرسال على واتساب','go').onclick=()=>{const lines=Object.entries(sel).filter(([,v])=>v.length).map(([k,v])=>k+': '+v.join('، '));if(size.value)lines.push('المقاس المخصوص: '+size.value);if(note.value)lines.push('ملاحظات: '+note.value);party();window.open('https://wa.me/201279595316?text='+encodeURIComponent('أهلاً تومي، طلب جديد:\n'+lines.join('\n')),'_blank');s.classList.add('bye');setTimeout(()=>s.close(),500)};
 if(!s.open)s.showModal()};
-pick=function(){};$('fab').onclick=()=>chat();
+$('fab').onclick=()=>openChat();
 // themes and settings
 const TH={'قهوة':['#f1e9dc','#2b1a12','#9a4f30','#b9774f'],'دارك':['#121014','#f4eee8','#2a2233','#3b2f4a'],'بحري':['#e8f4f8','#06283d','#1363df','#2a9ec4'],'زيتي':['#eef0e2','#22301f','#4f6b3a','#7d9456'],'وردي':['#fdeef2','#3d0f24','#b8336a','#d8688f'],'ليلي ذهبي':['#0d1b2a','#f5e6c4','#1b263b','#8a6d2f']};
 let theme='قهوة';const setT=n=>{if(!TH[n])return;theme=n;['--cream','--ink','--rust','--tan'].forEach((v,i)=>document.documentElement.style.setProperty(v,TH[n][i]));try{localStorage.setItem('theme',n)}catch{}};
@@ -221,7 +236,7 @@ $('set').onclick=()=>{const s=$('opt');s.replaceChildren();el('button',s,'✕').
 let sx=0;pic.ontouchstart=e=>sx=e.touches[0].clientX;pic.ontouchend=e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)stepImg(d<0?1:-1)};
 addEventListener('keydown',e=>{if(bx.open&&e.target.tagName!='INPUT'){if(e.key=='ArrowLeft')stepImg(1);if(e.key=='ArrowRight')stepImg(-1)}});
 pic.ondblclick=()=>{pic.style.transition='.4s';pic.style.scale=pic.style.scale=='1.8'?'':'1.8'};
-$('q').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#grid figure').forEach(f=>f.hidden=!f.dataset.c.toLowerCase().includes(q))};
+$('q').oninput=e=>{curQ=e.target.value.trim().toLowerCase();filt()};
 const cnt=()=>document.querySelectorAll('[data-n]').forEach(b=>{const n=b.id=='count'?D.length:+b.dataset.n;let i=0;const t=setInterval(()=>{b.textContent=++i+'+';if(i>=n)clearInterval(t)},60)});
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();cnt()}}).observe($('count'));
 // unlimited images: every image uploaded next to index.html on GitHub Pages
